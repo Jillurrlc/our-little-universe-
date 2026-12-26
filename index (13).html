@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F8F3E9;--cream:#EFE5D5;--beige:#D9C8B5;--wine:#722F3D;--deep:#4B1F2B;--brown:#6f5b4c}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--cream) radial-gradient(rgba(75,31,43,.07) 1px,transparent 1px) 0 0/5px 5px;color:var(--deep);font:16px/1.6 Lato,sans-serif;overflow-x:hidden;text-align:center}
+h1,h2,h3,em,blockquote{font-family:'Cormorant Garamond',serif;line-height:1.15}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:14px}
+.btn{border:1px solid var(--wine);padding:10px 22px;margin:16px 8px}.btn:hover{background:var(--wine);color:var(--ivory)}
+.book{position:relative;width:min(78vw,340px);aspect-ratio:3/4;margin:24px auto;perspective:1400px;animation:float 6s ease-in-out infinite}
+.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(90deg,var(--deep),var(--wine));box-shadow:0 22px 35px #4b1f2b55;transition:transform 1.4s cubic-bezier(.6,0,.2,1);backface-visibility:hidden}
+.left{left:0;transform-origin:left;border-radius:8px 0 0 8px}.right{right:0;transform-origin:right;border-radius:0 8px 8px 0;transform:none}
+.title{position:absolute;inset:14px;border:3px double #d9b98b;color:#ecd3a8;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px;transition:opacity .4s;text-shadow:0 1px 1px #000}
+h1{font-size:2.6rem;font-weight:600}
+.opening .left{transform:rotateY(-115deg)}.opening .right{transform:rotateY(115deg)}.opening .title{opacity:0}.opening{animation:none}
+@keyframes float{50%{translate:0 -10px}}
+#spread{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(94vw,900px);height:min(72vh,600px);min-height:430px;margin:0 auto;perspective:2200px;box-shadow:0 25px 50px #4b1f2b44;border:8px solid var(--deep);border-radius:6px;background:var(--ivory)}
+.page{overflow:auto;padding:clamp(18px,4vw,44px);background:var(--ivory);box-shadow:inset 0 0 40px #d9c8b577;display:flex;flex-direction:column;gap:18px;height:100%;cursor:pointer}
+.page>:first-child{margin-top:auto}.page>:last-child{margin-bottom:auto}
+.page h3{font-size:2rem;color:var(--wine)}blockquote{font-style:italic;font-size:1.4rem;color:var(--brown)}
+.letter{white-space:pre-line;text-align:left;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.photos{display:flex;justify-content:center;gap:10px}.polaroid{flex:1;max-width:210px;background:#fffdf8;padding:8px 8px 4px;box-shadow:0 6px 14px #4b1f2b33;rotate:-3deg;font-size:.8rem}.polaroid:nth-child(even){rotate:3deg;translate:0 16px}
+img,.empty{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.empty{background:var(--beige);display:grid;place-items:center;font-size:.8rem}
+.flip{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform .9s ease-in-out;z-index:2;pointer-events:none}
+.flip>.page{position:absolute;inset:0;backface-visibility:hidden}.flip>.page+.page{transform:rotateY(180deg)}
+.fwd{right:0;transform-origin:left}.bwd{left:0;transform-origin:right}
+.controls{display:flex;justify-content:center;align-items:center}
+h2{font-size:2.8rem;margin-top:20px}
+#grid{columns:4 220px;gap:16px;max-width:1150px;margin:28px auto;padding:0 14px}
+#grid button{display:block;width:100%;break-inside:avoid;margin-bottom:16px;background:#fffdf8;padding:8px;transition:transform .3s;animation:in .7s both}
+#grid button:hover{transform:translateY(-4px)}#grid button:nth-child(3n) :is(img,.empty){aspect-ratio:1}
+@keyframes in{from{opacity:0;translate:0 20px}}
+dialog{margin:auto;border:0;background:var(--ivory);color:var(--deep);padding:14px;width:min(92vw,440px);text-align:center}dialog::backdrop{background:#2a1018ee}
+dialog :is(img,.empty){max-height:62vh;object-fit:contain}dialog>button{padding:8px 16px}
+@media(max-width:700px){#spread{grid-template-columns:1fr;border-left-width:18px}.flip{width:100%;left:0;transform-origin:left}#grid{columns:2;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><button data-go="cover">Cover</button><button data-page="1">Our story</button><button data-page="2">Memories</button><button data-go="gallery">Gallery</button><button id="music" aria-pressed="false">Play music</button></nav>
+<main id="cover" class="view">
+  <div class="book" id="closed"><div class="door left"></div><div class="door right"></div>
+    <div class="title"><h1>Our Little Universe</h1><p>A little story about us.</p><span>✦</span></div></div>
+  <button id="open" class="btn">Open our story</button>
+  <p><em>Some stories deserve to be kept forever.</em></p>
+</main>
+<section id="reader" class="view" hidden>
+  <div id="spread"></div>
+  <div class="controls"><button id="prev" class="btn">Previous</button><span id="count" aria-live="polite"></span><button id="next" class="btn">Next</button></div>
+</section>
+<section id="gallery" class="view" hidden>
+  <h2>Our Little Memories</h2><p>Every picture holds a thousand unspoken words.</p>
+  <div id="grid"></div><button class="btn" data-go="reader">Back to book</button>
+</section>
+<dialog id="box"><button id="close">Close</button><figure></figure><button id="back">Previous</button><button id="fwd">Next</button></dialog>
+<audio id="song" preload="none" loop></audio>
+<script>
+// EDIT EVERYTHING PERSONAL HERE
+const siteConfig = {
+  title: "Our Little Universe",
+  tagline: "A little universe made of you, me, and our memories.",
+  music: "music/our-song.mp3",
+  dedication: "Somewhere between ordinary days and unexpected moments, you became a beautiful part of my universe.",
+  story: "Write how it began here: where you were, what you noticed first, and the moment an ordinary day started to feel different.",
+  letter: "My love,\n\nReplace this with your own words. Tell her what you notice, what you are grateful for, and what you hope for.\n\nYours, always",
+  closing: "Of all the places in this universe, some of my favorite moments are the ones that have you in them."
+};
+// Gallery: add a photo to images/, then add one line here. Reorder lines to reorder.
+const memories = [1,2,3,4,5,6,7,8,9,10].map(n => ({
+  image: `images/photo${n}.jpg`, title: `Memory ${n}`,
+  caption: "A moment worth remembering.", date: "", quote: ""
+}));
+const quotes = [
+"Somewhere between ordinary days, you became my favorite part of life.",
+"If memories were stars, I'd have an entire universe with you.",
+"You are one of the reasons I love turning pages.",
+"In a world of temporary things, some moments deserve to be kept forever.",
+"Maybe the universe is infinite, but some moments make it feel beautifully small.",
+"I did not find a new world. You made this one gentler.",
+"Your laugh is a window left open in spring.",
+"With you, silence has something to say.",
+"I keep the small things, because that is where you live.",
+"Time moves politely when you are near.",
+"You are the light I notice after it has already warmed me.",
+"Home became less of a place and more of a voice.",
+"Every road feels shorter when the story is shared.",
+"I would choose the unremarkable days, if you were in them.",
+"Some people arrive like weather. You arrived like morning.",
+"My heart remembers you in full color.",
+"There are moments I fold carefully and never put away.",
+"You make waiting feel like the first half of joy.",
+"Of all my wonderings, you are the kindest answer.",
+"Stay for the quiet chapters too."
+];
+</script><script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const img = m => m ? `<img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" onerror="this.outerHTML='<div class=empty>Add ${esc(m.image)}</div>'">` : "";
+const q = i => `<blockquote>“${esc(quotes[i % quotes.length])}”</blockquote>`;
+const pics = (...n) => `<div class="photos">${n.map(i => memories[i] ? `<div class="polaroid">${img(memories[i])}<p>${esc(memories[i].caption)}</p></div>` : "").join("")}</div>`;
+const h = t => `<h3>${t}</h3>`, p = t => `<p>${esc(t)}</p>`;
+const pages = [
+  h("To My Favorite Person") + p(siteConfig.dedication) + "<p>♡</p>",
+  h("How Our Little Universe Began") + p(siteConfig.story) + q(0),
+  h("Moments I Wish Could Last Forever") + pics(0, 1) + q(1),
+  h("Words I Never Want You to Forget") + q(2) + q(5) + q(7),
+  h("Our Beautiful Moments") + pics(2, 3, 4) + q(8),
+  h("A Letter From My Heart") + `<div class="letter">${esc(siteConfig.letter)}</div>`,
+  h("Forever in My Favorite Memories") + p(siteConfig.closing) + `<button class="btn" data-go="gallery">Explore our memories</button>`,
+  q(19) + "<p>✦</p>"
+];
+const mobile = matchMedia("(max-width:700px)");
+let at = 0, busy = false;
+const step = () => mobile.matches ? 1 : 2;
+const page = i => `<article class="page">${pages[i] || ""}</article>`;
+const view = i => mobile.matches ? page(i) : page(i) + page(i + 1);
+function render() {
+  at -= at % step();
+  $("#spread").innerHTML = view(at);
+  $("#count").textContent = `Page ${at + 1} of ${pages.length}`;
+  $("#prev").disabled = at === 0; $("#next").disabled = at + step() >= pages.length;
+}
+function turn(d) {
+  const to = at + d * step();
+  if (busy || to < 0 || to >= pages.length) return;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { at = to; return render(); }
+  busy = true;
+  const one = mobile.matches, leaf = document.createElement("div");
+  leaf.className = "flip " + (d > 0 ? "fwd" : "bwd");
+  let front, back, start = 0, end = -180 * d;
+  if (one) { // hinge on the left
+    front = d > 0 ? at : to; back = -1;
+    start = d > 0 ? 0 : -180; end = d > 0 ? -180 : 0;
+    $("#spread").innerHTML = page(d > 0 ? to : at);
+  } else {
+    front = d > 0 ? at + 1 : at; back = d > 0 ? to : to + 1;
+    $("#spread").innerHTML = d > 0 ? page(at) + page(to + 1) : page(to) + page(at + 1);
+  }
+  leaf.innerHTML = page(front) + page(back);
+  leaf.style.transform = `rotateY(${start}deg)`;
+  $("#spread").append(leaf);
+  leaf.offsetWidth;
+  leaf.style.transform = `rotateY(${end}deg)`;
+  setTimeout(() => { at = to; busy = false; render(); }, 950);
+}
+function show(id) {
+  ["cover", "reader", "gallery"].forEach(v => $("#" + v).hidden = v !== id);
+  if (id === "cover") $("#closed").classList.remove("opening");
+  if (id === "reader") render();
+  scrollTo(0, 0);
+}
+$("#open").onclick = () => { $("#closed").classList.add("opening"); setTimeout(() => show("reader"), 1400); };
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"), pg = e.target.closest("[data-page]"), leaf = e.target.closest("#spread .page");
+  if (go) return show(go.dataset.go);
+  if (pg) { at = +pg.dataset.page; return show("reader"); }
+  if (leaf) { // tap near an outer edge or corner to turn
+    const r = $("#spread").getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (x > .85) turn(1); else if (x < .15) turn(-1);
+  }
+});
+$("#next").onclick = () => turn(1); $("#prev").onclick = () => turn(-1);
+mobile.onchange = render;
+
+$("#grid").innerHTML = memories.map((m, i) => `<button data-i="${i}">${img(m)}<b>${esc(m.title)}</b><br>${esc(m.caption)}<br><small>${esc(m.date)}</small><br><em>${esc(m.quote || quotes[i % quotes.length])}</em></button>`).join("");
+let cur = 0;
+function light(i) {
+  cur = (i + memories.length) % memories.length;
+  const m = memories[cur];
+  $("#box figure").innerHTML = `${img(m)}<figcaption>${esc(m.caption)} ${esc(m.date)}<br><em>${esc(m.quote)}</em></figcaption>`;
+  if (!$("#box").open) $("#box").showModal();
+}
+$("#grid").onclick = e => { const b = e.target.closest("[data-i]"); if (b) light(+b.dataset.i); };
+$("#close").onclick = () => $("#box").close();
+$("#back").onclick = () => light(cur - 1); $("#fwd").onclick = () => light(cur + 1);
+addEventListener("keydown", e => {
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!d) return;
+  if ($("#box").open) light(cur + d); else if (!$("#reader").hidden) turn(d);
+});
+let sx, sy;
+addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const d = dx < 0 ? 1 : -1;
+  if ($("#box").open) light(cur + d); else if (!$("#reader").hidden) turn(d);
+}, { passive: true });
+const song = $("#song"), mb = $("#music");
+song.src = siteConfig.music;
+const label = () => { mb.textContent = song.paused ? "Play music" : "♪ Pause music"; mb.setAttribute("aria-pressed", !song.paused); };
+song.onplay = song.onpause = label;
+mb.onclick = () => song.paused ? song.play().catch(() => mb.textContent = "Add music/our-song.mp3") : song.pause();
+</script></body></html>
